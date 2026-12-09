@@ -49,7 +49,7 @@
   });
 
   /* ==========================================================================
-     2. WEB AUDIO API CHRISTMAS MUSIC-BOX SYNTH + VOLUME SLIDER
+     2. AUDIO PLAYER (assets/pleasedontcall.mp3) + FALLBACK SYNTH + VOLUME SLIDER
      ========================================================================== */
   const musicPill = document.getElementById('music-pill');
   const musicToggle = document.getElementById('music-toggle');
@@ -60,7 +60,16 @@
   let isMusicPlaying = false;
   let musicTimer = null;
   let noteIndex = 0;
+  let useFallbackSynth = false;
   let currentVolume = Number(musicVolumeSlider.value) / 100;
+
+  const bgMusicAudio = new Audio('assets/pleasedontcall.mp3');
+  bgMusicAudio.loop = true;
+  bgMusicAudio.preload = 'auto';
+  bgMusicAudio.volume = currentVolume;
+  bgMusicAudio.addEventListener('error', () => {
+    useFallbackSynth = true;
+  });
 
   function syncSliderVisual(pct) {
     musicVolumeSlider.style.setProperty('--vol-pct', `${pct}%`);
@@ -147,16 +156,32 @@
         musicVolumeSlider.value = '75';
         syncSliderVisual(75);
       }
-      ensureAudioContext();
-      masterGain.gain.setValueAtTime(currentVolume, audioCtx.currentTime);
       isMusicPlaying = true;
       musicPill.classList.add('is-playing');
       musicToggle.setAttribute('aria-pressed', 'true');
       musicLabel.textContent = 'MUSIC ON';
-      scheduleNextNote();
+
+      if (!useFallbackSynth) {
+        bgMusicAudio.volume = currentVolume;
+        const playPromise = bgMusicAudio.play();
+        if (playPromise && typeof playPromise.catch === 'function') {
+          playPromise.catch(() => {
+            if (!isMusicPlaying) return;
+            useFallbackSynth = true;
+            ensureAudioContext();
+            masterGain.gain.setValueAtTime(currentVolume, audioCtx.currentTime);
+            scheduleNextNote();
+          });
+        }
+      } else {
+        ensureAudioContext();
+        masterGain.gain.setValueAtTime(currentVolume, audioCtx.currentTime);
+        scheduleNextNote();
+      }
     } else {
       isMusicPlaying = false;
       clearTimeout(musicTimer);
+      bgMusicAudio.pause();
       musicPill.classList.remove('is-playing');
       musicToggle.setAttribute('aria-pressed', 'false');
       musicLabel.textContent = 'PLAY MUSIC';
@@ -172,6 +197,7 @@
     currentVolume = val / 100;
     syncSliderVisual(val);
 
+    bgMusicAudio.volume = currentVolume;
     if (masterGain && audioCtx) {
       masterGain.gain.setTargetAtTime(currentVolume, audioCtx.currentTime, 0.02);
     }
