@@ -16,7 +16,7 @@ Sebuah website interaktif bertema **Christmas Edition** yang dirancang sebagai k
 5. **Buka Kado Natal (*Tap Your Christmas Present*)**
    - Kotak kado hijau-emas yang bergoyang halus saat diklik sebelum tutupnya melayang terbuka, melepaskan ledakan sinar warna-warni, ornamen, permen tongkat, bintang emas, dan stiker Natal, lengkap dengan tombol `REPLAY ↺` dan `UCAPAN ✨`.
 6. **Ucapan Akhir & Kembang Api (`SEND SOME LOVE`)**
-   - Tampilan penutup dengan kluster ikon Natal berpendar emas, tulisan `MERRY CHRISTMAS, KIMMY` berkilau emas, serta tombol hati `SEND SOME LOVE` yang memicu pertunjukan kembang api 6 titik dan menampilkan pesan penutup.
+   - Tampilan penutup dengan kluster ikon Natal berpendar emas, tulisan `MERRY CHRISTMAS, CARMEN` berkilau emas, serta tombol hati `SEND SOME LOVE` yang memicu pertunjukan kembang api 6 titik dan menampilkan pesan penutup.
 
 ## 🛠️ Tech Stack
 
