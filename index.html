@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Merry Christmas, Kimmy! ✨</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;600;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;0,700;1,400;1,600;1,700&family=Dancing+Script:wght@500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&display=swap"
+    rel="stylesheet"
+  />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <!-- Ambient Falling Santa Hats & Twinkling Stars Canvas -->
+  <canvas id="bg-canvas" aria-hidden="true"></canvas>
+
+  <!-- Foreground Confetti, Explosions & Fireworks Canvas -->
+  <canvas id="fx-canvas" aria-hidden="true"></canvas>
+
+  <!-- Outer Gold Frame & Corner Flourishes -->
+  <div class="viewport-frame" aria-hidden="true">
+    <span class="frame-corner frame-corner--tl"></span>
+    <span class="frame-corner frame-corner--tr"></span>
+    <span class="frame-corner frame-corner--bl"></span>
+    <span class="frame-corner frame-corner--br"></span>
+  </div>
+
+  <!-- Top HUD: 6-Heart Progress & Music Toggle -->
+  <header class="top-hud">
+    <div class="progress-pill" id="progress-pill" aria-label="Progress">
+      <button class="heart-dot is-active" data-stage="1" title="Stage 1" aria-label="Stage 1">♥</button>
+      <button class="heart-dot" data-stage="2" title="Stage 2" aria-label="Stage 2">♥</button>
+      <button class="heart-dot" data-stage="3" title="Stage 3" aria-label="Stage 3">♥</button>
+      <button class="heart-dot" data-stage="4" title="Stage 4" aria-label="Stage 4">♥</button>
+      <button class="heart-dot" data-stage="5" title="Stage 5" aria-label="Stage 5">♥</button>
+      <button class="heart-dot" data-stage="6" title="Stage 6" aria-label="Stage 6">♥</button>
+    </div>
+
+    <div class="music-pill" id="music-pill">
+      <button class="music-toggle-btn" id="music-toggle" type="button" aria-pressed="false" aria-label="Toggle music">
+        <span class="music-eq" aria-hidden="true">
+          <i></i><i></i><i></i><i></i>
+        </span>
+        <span class="music-label" id="music-label">PLAY MUSIC</span>
+      </button>
+      <input
+        type="range"
+        class="music-volume-slider"
+        id="music-volume"
+        min="0"
+        max="100"
+        value="75"
+        aria-label="Music volume"
+        title="Atur volume musik"
+      />
+    </div>
+  </header>
+
+  <!-- Main Stage Container -->
+  <main class="stage-container" id="stage-container">
+
+    <!-- ==================== STAGE 1: PULL SWITCH & LIT CARD ==================== -->
+    <section class="stage is-active" id="stage-1" aria-label="Christmas Greeting Card">
+      <div class="hero-card" id="hero-card">
+        <div class="hero-card-inner-border" aria-hidden="true"></div>
+
+        <!-- Dark Overlay Veil (fades smoothly from dark to lit) -->
+        <div class="hero-dark-veil" aria-hidden="true"></div>
+
+        <!-- Pull Switch Mechanism -->
+        <div class="pull-switch-wrap" id="pull-switch-wrap">
+          <div class="pull-cord" id="pull-cord"></div>
+          <button
+            class="pull-knob"
+            id="pull-knob"
+            type="button"
+            title="Tarik saklar lampu"
+            aria-label="Tarik saklar lampu untuk menyalakan kartu"
+          >
+            <span class="pull-knob-star">✦</span>
+          </button>
+          <div class="pull-badge" id="pull-badge">↓ TARIK SAKLAR</div>
+        </div>
+
+        <!-- Card Content (Hidden in dark, revealed when lit) -->
+        <div class="hero-card-content" id="hero-card-content">
+          <div class="edition-pill">SPECIAL EDITION • HOLIDAY 2026</div>
+
+          <!-- Interactive 3D Christmas Tree Canvas -->
+          <div class="hero-tree-wrap" id="hero-tree-wrap" title="Geser untuk memutar pohon">
+            <canvas id="tree-canvas" width="240" height="240" aria-label="Pohon Natal 3D interaktif"></canvas>
+          </div>
+
+          <h1 class="hero-title" id="hero-title" aria-label="MERRY CHRISTMAS">
+            <span>M</span><span>E</span><span>R</span><span>R</span><span>Y</span><span>&nbsp;</span><span>C</span><span>H</span><span>R</span><span>I</span><span>S</span><span>T</span><span>M</span><span>A</span><span>S</span>
+          </h1>
+          <p class="hero-name">Kimmy!</p>
+          <p class="hero-sub">A Little Christmas Surprise<br />Made Just For You ♡</p>
+          <p class="hero-from">FROM GEN Z WITH LOVE.</p>
+        </div>
+
+        <!-- Corner Stickers on Lit Card -->
+        <div class="card-sticker card-sticker--tl sticker-tree" aria-hidden="true"></div>
+        <div class="card-sticker card-sticker--bl sticker-snowman" aria-hidden="true"></div>
+        <div class="card-sticker card-sticker--br sticker-santa" aria-hidden="true"></div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 2: NORTH POLE EXPRESS TICKET ==================== -->
+    <section class="stage" id="stage-2" aria-label="North Pole Express Ticket">
+      <p class="ticket-instruction">
+        Sobek bagian kanan tiket untuk masuk ke kenangan kita <span class="scissors-icon">✂️</span> ✨
+      </p>
+
+      <div class="ticket-wrapper" id="ticket-wrapper">
+        <!-- Main Left Ticket -->
+        <div class="ticket-left">
+          <div class="ticket-shimmer" aria-hidden="true"></div>
+          <div class="ticket-left-top">
+            <span class="ticket-brand">✦ NORTH POLE EXPRESS • OFFICIAL PASS</span>
+            <span class="ticket-no">NO. 2512-KMY</span>
+          </div>
+          <div class="ticket-top-hairline"></div>
+
+          <div class="ticket-left-main">
+            <h2 class="ticket-title">MERRY CHRISTMAS<br />SPECIAL DELIVERY</h2>
+            <p class="ticket-subtitle">A Little Moment of Happiness</p>
+          </div>
+
+          <div class="ticket-divider"></div>
+
+          <div class="ticket-meta-grid">
+            <div class="ticket-meta-item">
+              <span class="meta-label">FROM</span>
+              <span class="meta-value">GEN Z</span>
+            </div>
+            <div class="ticket-meta-item">
+              <span class="meta-label">TO</span>
+              <span class="meta-value">KIMMY</span>
+            </div>
+            <div class="ticket-meta-item">
+              <span class="meta-label">DESTINATION</span>
+              <span class="meta-value">A Little Christmas Magic</span>
+            </div>
+            <div class="ticket-meta-item">
+              <span class="meta-label">TICKET TYPE</span>
+              <span class="meta-value">Unforgettable Memories</span>
+            </div>
+          </div>
+
+          <div class="ticket-sticker-tree sticker-tree" aria-hidden="true"></div>
+          <div class="ticket-sticker-bag sticker-bag" aria-hidden="true"></div>
+        </div>
+
+        <!-- Perforation Seam -->
+        <div class="ticket-perforation" aria-hidden="true">
+          <span class="notch notch-top"></span>
+          <span class="perf-line"></span>
+          <span class="notch notch-bottom"></span>
+        </div>
+
+        <!-- Tear-off Right Stub -->
+        <div class="ticket-right-slot">
+          <div class="ticket-stub" id="ticket-stub" role="button" tabindex="0" aria-label="Sobek bagian kanan tiket">
+            <div class="stub-shimmer" aria-hidden="true"></div>
+            <div class="stub-admit">ADMIT ONE</div>
+            <div class="stub-pill">✂ SOBEK TIKET</div>
+            <div class="stub-stamp" aria-hidden="true">
+              <svg viewBox="0 0 90 90" width="74" height="74">
+                <circle cx="45" cy="45" r="38" fill="none" stroke="#8b2635" stroke-width="1.5" stroke-dasharray="3 3" />
+                <circle cx="45" cy="45" r="24" fill="none" stroke="#8b2635" stroke-width="1" />
+                <defs>
+                  <path id="stampTop" d="M 15,45 A 30,30 0 1,1 75,45" />
+                  <path id="stampBot" d="M 75,45 A 30,30 0 1,1 15,45" />
+                </defs>
+                <text font-size="7" font-family="Cinzel, serif" fill="#8b2635" letter-spacing="1.5">
+                  <textPath href="#stampTop" startOffset="50%" text-anchor="middle">DECEMBER 25</textPath>
+                </text>
+                <text font-size="6.5" font-family="Cinzel, serif" fill="#8b2635" letter-spacing="1.2">
+                  <textPath href="#stampBot" startOffset="50%" text-anchor="middle">WITH LOVE</textPath>
+                </text>
+                <path
+                  d="M45 57 C45 57 31 48 31 39 C31 34 35 31 39.5 31 C42.5 31 44.3 32.8 45 34.5 C45.7 32.8 47.5 31 50.5 31 C55 31 59 34 59 39 C59 48 45 57 45 57 Z"
+                  fill="#8b2635"
+                />
+                <text x="45" y="45.5" text-anchor="middle" fill="#faf5e8" font-size="9">★</text>
+              </svg>
+            </div>
+            <div class="stub-barcode" aria-hidden="true"></div>
+            <div class="stub-valid">Valid Forever ♡</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 3: OUR CHRISTMAS MEMORIES ==================== -->
+    <section class="stage stage--scrollable" id="stage-3" aria-label="Our Christmas Memories">
+      <div class="memories-header">
+        <h2 class="memories-title">Our <em>Christmas</em> Memories</h2>
+        <div class="memories-counter-pill" id="memories-counter-pill">
+          BUKA SEMUA FOTO KENANGAN ( <span id="memories-count">0</span> /6) UNTUK MEMBUKA SURAT ✨
+        </div>
+      </div>
+
+      <div class="polaroid-grid" id="polaroid-grid">
+        <!-- 6 Polaroids -->
+        <article class="polaroid-card tilt-1" data-index="0" data-title="Golden Glow &amp; Pine" data-src="assets/photos/memory-1.jpg" tabindex="0" role="button" aria-label="Buka foto Golden Glow and Pine">
+          <span class="washi-tape tape-tan"></span>
+          <span class="p-sticker p-sticker--tl sticker-hat"></span>
+          <span class="p-sticker p-sticker--br sticker-tree"></span>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/photos/memory-1.jpg" alt="Golden Glow &amp; Pine" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-row">
+            <span class="polaroid-caption">Golden Glow &amp; Pine</span>
+            <span class="polaroid-num">01</span>
+          </div>
+        </article>
+
+        <article class="polaroid-card tilt-2" data-index="1" data-title="Sweet Cocoa Nights" data-src="assets/photos/memory-2.jpg" tabindex="0" role="button" aria-label="Buka foto Sweet Cocoa Nights">
+          <span class="washi-tape tape-rose"></span>
+          <span class="p-sticker p-sticker--tl sticker-hat"></span>
+          <span class="p-sticker p-sticker--bl sticker-santa"></span>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/photos/memory-2.jpg" alt="Sweet Cocoa Nights" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-row">
+            <span class="polaroid-caption">Sweet Cocoa Nights</span>
+            <span class="polaroid-num">02</span>
+          </div>
+        </article>
+
+        <article class="polaroid-card tilt-3" data-index="2" data-title="Wrapped With Joy" data-src="assets/photos/memory-3.jpg" tabindex="0" role="button" aria-label="Buka foto Wrapped With Joy">
+          <span class="washi-tape tape-sage"></span>
+          <span class="p-sticker p-sticker--tl sticker-tree"></span>
+          <span class="p-sticker p-sticker--tr sticker-snowman"></span>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/photos/memory-3.jpg" alt="Wrapped With Joy" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-row">
+            <span class="polaroid-caption">Wrapped With Joy</span>
+            <span class="polaroid-num">03</span>
+          </div>
+        </article>
+
+        <article class="polaroid-card tilt-4" data-index="3" data-title="Little Moments" data-src="assets/photos/memory-4.jpg" tabindex="0" role="button" aria-label="Buka foto Little Moments">
+          <span class="washi-tape tape-sage"></span>
+          <span class="p-sticker p-sticker--tl sticker-santa"></span>
+          <span class="p-sticker p-sticker--br sticker-bag"></span>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/photos/memory-4.jpg" alt="Little Moments" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-row">
+            <span class="polaroid-caption">Little Moments</span>
+            <span class="polaroid-num">04</span>
+          </div>
+        </article>
+
+        <article class="polaroid-card tilt-5" data-index="4" data-title="Cozy Holiday Magic" data-src="assets/photos/memory-5.jpg" tabindex="0" role="button" aria-label="Buka foto Cozy Holiday Magic">
+          <span class="washi-tape tape-tan"></span>
+          <span class="p-sticker p-sticker--tl sticker-snowman"></span>
+          <span class="p-sticker p-sticker--tr sticker-tree"></span>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/photos/memory-5.jpg" alt="Cozy Holiday Magic" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-row">
+            <span class="polaroid-caption">Cozy Holiday Magic</span>
+            <span class="polaroid-num">05</span>
+          </div>
+        </article>
+
+        <article class="polaroid-card tilt-6" data-index="5" data-title="Always Together" data-src="assets/photos/memory-6.jpg" tabindex="0" role="button" aria-label="Buka foto Always Together">
+          <span class="washi-tape tape-rose"></span>
+          <span class="p-sticker p-sticker--tl sticker-hat"></span>
+          <span class="p-sticker p-sticker--bl sticker-santa"></span>
+          <div class="polaroid-photo-wrap">
+            <img src="assets/photos/memory-6.jpg" alt="Always Together" loading="lazy" />
+          </div>
+          <div class="polaroid-caption-row">
+            <span class="polaroid-caption">Always Together</span>
+            <span class="polaroid-num">06</span>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 4: CHRISTMAS LETTER ==================== -->
+    <section class="stage stage--scrollable" id="stage-4" aria-label="Christmas Wish Letter">
+      <div class="letter-card">
+        <span class="letter-sticker letter-sticker--tl sticker-santa" aria-hidden="true"></span>
+        <span class="letter-sticker letter-sticker--tr sticker-snowman" aria-hidden="true"></span>
+        <span class="letter-sticker letter-sticker--bl sticker-tree" aria-hidden="true"></span>
+        <span class="letter-sticker letter-sticker--br sticker-bag" aria-hidden="true"></span>
+
+        <div class="letter-holly" aria-hidden="true">
+          <svg viewBox="0 0 80 34" width="66" height="28">
+            <path d="M38 18 C25 6, 12 10, 6 18 C14 24, 26 26, 38 18 Z" fill="#1b5e3b" />
+            <path d="M42 18 C55 6, 68 10, 74 18 C66 24, 54 26, 42 18 Z" fill="#1b5e3b" />
+            <circle cx="36" cy="18" r="4" fill="#b92b3a" />
+            <circle cx="44" cy="18" r="4" fill="#b92b3a" />
+            <circle cx="40" cy="14" r="4.2" fill="#d13b4b" />
+          </svg>
+        </div>
+
+        <p class="letter-eyebrow">A CHRISTMAS WISH FOR KIMMY</p>
+        <h2 class="letter-heading">Sending You Christmas Hugs!</h2>
+
+        <div class="letter-divider" aria-hidden="true">
+          <span></span><i>♥</i><span></span>
+        </div>
+
+        <p class="letter-body">
+          May your heart be warm, your days be bright, and your Christmas be filled with all the little things that make life beautiful. Thank you for bringing so much warmth and joy into every moment.
+        </p>
+
+        <div class="letter-wishes-box">
+          <ul>
+            <li><span>✦</span> A heart that always feels deeply loved</li>
+            <li><span>✦</span> Moments that feel like warm cocoa on a winter night</li>
+            <li><span>✦</span> A home filled with laughter, comfort, and golden light</li>
+            <li><span>✦</span> A year ahead full of little wonders &amp; sweet surprises</li>
+          </ul>
+        </div>
+
+        <p class="letter-signoff-label">always &amp; forever,</p>
+        <p class="letter-signoff-name">Gen Z ♡</p>
+
+        <button class="heart-cta-btn" id="open-gift-btn" type="button">
+          <svg class="heart-btn-bg" viewBox="0 0 140 126" aria-hidden="true">
+            <path
+              d="M70 118 C70 118 10 78 10 38 C10 18 26 6 44 6 C57 6 66 14 70 22 C74 14 83 6 96 6 C114 6 130 18 130 38 C130 78 70 118 70 118 Z"
+              fill="#a82c3a"
+              stroke="#e4bf68"
+              stroke-width="3"
+            />
+          </svg>
+          <span class="heart-btn-text">BUKA KADO 🎁</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 5: TAP YOUR CHRISTMAS PRESENT ==================== -->
+    <section class="stage" id="stage-5" aria-label="Tap Your Christmas Present">
+      <!-- Floating Decorative Stickers -->
+      <div class="float-sticker fs-1 sticker-tree" aria-hidden="true"></div>
+      <div class="float-sticker fs-2 sticker-santa" aria-hidden="true"></div>
+      <div class="float-sticker fs-3 sticker-snowman" aria-hidden="true"></div>
+      <div class="float-sticker fs-4 sticker-bag" aria-hidden="true"></div>
+
+      <div class="present-header" id="present-header">
+        <p class="present-eyebrow">✦ A MAGICAL SURPRISE AWAITS ✦</p>
+        <h2 class="present-title">Tap Your Christmas Present</h2>
+        <p class="present-sub" id="present-sub">Something magical is inside...</p>
+      </div>
+
+      <div class="gift-box-stage" id="gift-box-stage">
+        <button class="gift-box-btn" id="gift-box-btn" type="button" aria-label="Tap to open your Christmas present">
+          <div class="gift-glow" id="gift-glow"></div>
+          <div class="gift-shadow"></div>
+
+          <!-- Gift Lid + Ribbon + Bow -->
+          <div class="gift-lid" id="gift-lid">
+            <div class="gift-bow">
+              <span class="bow-loop bow-left"></span>
+              <span class="bow-loop bow-right"></span>
+              <span class="bow-tail tail-left"></span>
+              <span class="bow-tail tail-right"></span>
+              <span class="bow-knot"></span>
+            </div>
+            <div class="gift-lid-box">
+              <div class="gift-lid-ribbon"></div>
+            </div>
+          </div>
+
+          <!-- Gift Base -->
+          <div class="gift-base" id="gift-base">
+            <div class="gift-base-ribbon"></div>
+          </div>
+        </button>
+      </div>
+
+      <div class="present-actions" id="present-actions" hidden>
+        <button class="heart-cta-btn heart-cta-btn--green" id="replay-gift-btn" type="button">
+          <svg class="heart-btn-bg" viewBox="0 0 140 126" aria-hidden="true">
+            <path
+              d="M70 118 C70 118 10 78 10 38 C10 18 26 6 44 6 C57 6 66 14 70 22 C74 14 83 6 96 6 C114 6 130 18 130 38 C130 78 70 118 70 118 Z"
+              fill="#194433"
+              stroke="#e4bf68"
+              stroke-width="3"
+            />
+          </svg>
+          <span class="heart-btn-text">REPLAY ↺</span>
+        </button>
+
+        <button class="heart-cta-btn" id="to-final-btn" type="button">
+          <svg class="heart-btn-bg" viewBox="0 0 140 126" aria-hidden="true">
+            <path
+              d="M70 118 C70 118 10 78 10 38 C10 18 26 6 44 6 C57 6 66 14 70 22 C74 14 83 6 96 6 C114 6 130 18 130 38 C130 78 70 118 70 118 Z"
+              fill="#a82c3a"
+              stroke="#e4bf68"
+              stroke-width="3"
+            />
+          </svg>
+          <span class="heart-btn-text">UCAPAN ✨</span>
+        </button>
+      </div>
+    </section>
+
+    <!-- ==================== STAGE 6: FINAL GREETING & SEND SOME LOVE ==================== -->
+    <section class="stage" id="stage-6" aria-label="Final Christmas Greeting">
+      <div class="float-sticker fs-1 sticker-tree" aria-hidden="true"></div>
+      <div class="float-sticker fs-2 sticker-santa" aria-hidden="true"></div>
+      <div class="float-sticker fs-3 sticker-snowman" aria-hidden="true"></div>
+      <div class="float-sticker fs-4 sticker-bag" aria-hidden="true"></div>
+
+      <div class="final-cluster" id="final-cluster" aria-hidden="true">
+        <svg viewBox="0 0 220 124" width="220" height="124">
+          <!-- Twinkling Gold 4-Point Stars -->
+          <path d="M18 16 L20 22 L26 24 L20 26 L18 32 L16 26 L10 24 L16 22 Z" fill="#e6c36a" />
+          <path d="M194 14 L196 20 L202 22 L196 24 L194 30 L192 24 L186 22 L192 20 Z" fill="#e6c36a" />
+
+          <!-- Wireframe Tree (Left) -->
+          <g transform="translate(22,22)">
+            <!-- 5-point gold star topper -->
+            <polygon points="24,0 26.5,6.5 33,6.5 28,10.5 30,17 24,13 18,17 20,10.5 15,6.5 21.5,6.5" fill="#e6c36a" />
+            <polygon points="24,14 42,42 6,42" fill="#18513a" stroke="#e6c36a" stroke-width="1.4" />
+            <polygon points="24,30 46,64 2,64" fill="#18513a" stroke="#e6c36a" stroke-width="1.4" />
+            <polygon points="24,48 50,86 -2,86" fill="#18513a" stroke="#e6c36a" stroke-width="1.4" />
+            <!-- Crimson trunk -->
+            <rect x="20" y="86" width="8" height="10" fill="#8b2635" />
+            <!-- Ornaments -->
+            <circle cx="24" cy="34" r="2.3" fill="#ffd966" />
+            <circle cx="17" cy="54" r="2.3" fill="#e74c3c" />
+            <circle cx="31" cy="72" r="2.3" fill="#ffd966" />
+          </g>
+
+          <!-- Stacked Two-Tier Gift Box (Center) -->
+          <g transform="translate(78,20)">
+            <!-- Cream-gold bow & crimson knot -->
+            <ellipse cx="24" cy="10" rx="10" ry="6" fill="#f2dc9b" />
+            <ellipse cx="40" cy="10" rx="10" ry="6" fill="#f2dc9b" />
+            <circle cx="32" cy="11" r="4.2" fill="#a82c3a" />
+            <!-- Top Crimson Box with Dark Green Ribbon -->
+            <rect x="12" y="14" width="40" height="24" rx="3" fill="#a82c3a" />
+            <rect x="28" y="14" width="8" height="24" fill="#154632" />
+            <!-- Bottom Cream Box with overhanging lid & Crimson Ribbon -->
+            <rect x="2" y="38" width="60" height="52" rx="4" fill="#f7f1de" />
+            <rect x="0" y="38" width="64" height="9" rx="2" fill="#ede4c8" />
+            <rect x="27" y="38" width="10" height="52" fill="#a82c3a" />
+            <rect x="30" y="38" width="4" height="52" fill="#c94352" opacity="0.55" />
+          </g>
+
+          <!-- Gingerbread & Candy Cane (Right) -->
+          <g transform="translate(154,48)">
+            <!-- Candy cane -->
+            <path d="M22 58 L22 20 A10 10 0 0 1 42 20" fill="none" stroke="#faf5e8" stroke-width="8" stroke-linecap="round" />
+            <path d="M22 58 L22 20 A10 10 0 0 1 42 20" fill="none" stroke="#9c222e" stroke-width="5.2" stroke-dasharray="6 6" stroke-linecap="round" />
+            <!-- Slightly tilted Gingerbread man -->
+            <g transform="rotate(10 14 42)">
+              <circle cx="14" cy="28" r="8" fill="#b87c44" stroke="#faf5e8" stroke-width="1.5" />
+              <rect x="6" y="36" width="16" height="20" rx="7" fill="#b87c44" stroke="#faf5e8" stroke-width="1.5" />
+              <circle cx="11.5" cy="27" r="1.2" fill="#fff" />
+              <circle cx="16.5" cy="27" r="1.2" fill="#fff" />
+              <circle cx="14" cy="43" r="1.6" fill="#d13b4b" />
+              <circle cx="14" cy="49" r="1.6" fill="#4ecdc4" />
+            </g>
+          </g>
+        </svg>
+      </div>
+
+      <h2 class="final-title">MERRY CHRISTMAS, KIMMY</h2>
+      <p class="final-sub">
+        May this little Christmas gift remind you how special you are,<br />
+        <span>Kimmy.</span>
+      </p>
+
+      <button class="heart-cta-btn heart-cta-btn--lg" id="send-love-btn" type="button">
+        <svg class="heart-btn-bg" viewBox="0 0 140 126" aria-hidden="true">
+          <defs>
+            <linearGradient id="loveHeartGrad" x1="50%" y1="0%" x2="50%" y2="100%">
+              <stop offset="0%" stop-color="#c23645" />
+              <stop offset="100%" stop-color="#962330" />
+            </linearGradient>
+          </defs>
+          <path
+            d="M70 116 C70 116 12 79 12 40 C12 20 27 8 44 8 C56 8 65 15 70 24 C75 15 84 8 96 8 C113 8 128 20 128 40 C128 79 70 116 70 116 Z"
+            fill="url(#loveHeartGrad)"
+            stroke="#e0be68"
+            stroke-width="2.6"
+          />
+          <path
+            d="M26 36 C26 24 35 17 45 18"
+            fill="none"
+            stroke="rgba(255, 255, 255, 0.44)"
+            stroke-width="3"
+            stroke-linecap="round"
+          />
+        </svg>
+        <span class="heart-btn-text">SEND SOME<br />LOVE</span>
+      </button>
+
+      <div class="final-wish-pill" id="final-wish-pill" hidden>
+        Wishing you peace, joy &amp; magic all year long — Gen Z ✨
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Polaroid Lightbox Modal -->
+  <div class="photo-modal" id="photo-modal" role="dialog" aria-modal="true" aria-hidden="true">
+    <div class="photo-modal-backdrop" id="photo-modal-backdrop"></div>
+    <div class="photo-modal-card">
+      <button class="photo-modal-close" id="photo-modal-close" type="button" aria-label="Tutup foto">×</button>
+      <div class="photo-modal-img-wrap">
+        <img id="photo-modal-img" src="" alt="" />
+      </div>
+      <p class="photo-modal-caption" id="photo-modal-caption"></p>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
