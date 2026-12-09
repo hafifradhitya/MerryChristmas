@@ -687,6 +687,7 @@
   const pullSwitchWrap = document.getElementById('pull-switch-wrap');
   const pullCord = document.getElementById('pull-cord');
   const pullKnob = document.getElementById('pull-knob');
+  const pullBadge = document.getElementById('pull-badge');
   const heroTitle = document.getElementById('hero-title');
   const titleSpans = document.querySelectorAll('#hero-title span');
   const treeCanvas = document.getElementById('tree-canvas');
@@ -1018,8 +1019,23 @@
     scheduleStage1AutoAdvance(shimmerStartMs + 2350);
   }
 
+  let isAnimatingSwitchPull = false;
+
+  function animatePullAndLightUp() {
+    if (cardLit || isAnimatingSwitchPull) return;
+    isAnimatingSwitchPull = true;
+    pullCord.style.height = '';
+    pullSwitchWrap.classList.add('is-pulling-down');
+
+    setTimeout(() => {
+      pullSwitchWrap.classList.remove('is-pulling-down');
+      triggerLightUp();
+      isAnimatingSwitchPull = false;
+    }, 260);
+  }
+
   pullKnob.addEventListener('pointerdown', (e) => {
-    if (cardLit) return;
+    if (cardLit || isAnimatingSwitchPull) return;
     pulling = true;
     pullStartY = e.clientY;
     pulledDistance = 0;
@@ -1040,11 +1056,17 @@
   pullKnob.addEventListener('pointerup', () => {
     if (!pulling) return;
     pulling = false;
-    pullCord.style.height = '76px';
-    // Also support a simple click/tap on the switch!
+    // Simple click/tap: smoothly animate pulling downward first, then light up & spring back!
     if (pulledDistance < 12) {
-      triggerLightUp();
+      animatePullAndLightUp();
+    } else {
+      pullCord.style.height = '76px';
     }
+  });
+
+  pullBadge.addEventListener('click', (e) => {
+    e.stopPropagation();
+    animatePullAndLightUp();
   });
 
   // Clicking on the lit card does NOT skip Stage 1; it advances automatically after the fireworks finish.

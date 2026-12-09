@@ -429,7 +429,12 @@ body {
   height: 76px;
   background: linear-gradient(to bottom, #9b782b, var(--gold));
   box-shadow: 0 0 8px rgba(230, 195, 106, 0.55);
-  transition: height 0.25s cubic-bezier(0.34, 1.56, 0.64, 1);
+  transition: height 0.34s cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.pull-switch-wrap.is-pulling-down .pull-cord {
+  height: 122px;
+  transition: height 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .pull-knob {
@@ -443,6 +448,7 @@ body {
   align-items: center;
   justify-content: center;
   cursor: grab;
+  touch-action: none;
   color: #3e2b09;
   font-size: 13px;
   transition: transform 0.2s ease, box-shadow 0.2s ease;
@@ -467,6 +473,8 @@ body {
   font-weight: 600;
   letter-spacing: 0.14em;
   white-space: nowrap;
+  cursor: pointer;
+  touch-action: none;
   animation: pulseBadge 2s ease-in-out infinite;
 }
 
