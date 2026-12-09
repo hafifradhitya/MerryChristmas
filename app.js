@@ -49,7 +49,7 @@
   });
 
   /* ==========================================================================
-     2. AUDIO PLAYER (assets/pleasedontcall.mp3) + FALLBACK SYNTH + VOLUME SLIDER
+     2. AUDIO PLAYER (assets/merrychristmas-song.mp3) + FALLBACK SYNTH + VOLUME SLIDER
      ========================================================================== */
   const musicPill = document.getElementById('music-pill');
   const musicToggle = document.getElementById('music-toggle');
@@ -63,7 +63,7 @@
   let useFallbackSynth = false;
   let currentVolume = Number(musicVolumeSlider.value) / 100;
 
-  const bgMusicAudio = new Audio('assets/pleasedontcall.mp3');
+  const bgMusicAudio = new Audio('assets/merrychristmas-song.mp3');
   bgMusicAudio.loop = true;
   bgMusicAudio.preload = 'auto';
   bgMusicAudio.volume = currentVolume;
