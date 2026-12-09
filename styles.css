@@ -1767,16 +1767,92 @@ body {
 }
 
 @media (max-width: 640px) {
+  .viewport-frame {
+    inset: 8px;
+  }
+  .top-hud {
+    top: 18px;
+    left: 18px;
+    right: 18px;
+  }
+  .progress-pill {
+    padding: 5px 10px;
+    gap: 5px;
+  }
+  .heart-dot {
+    font-size: 11px;
+  }
+  .music-pill {
+    padding: 5px 10px;
+    gap: 7px;
+    font-size: 9px;
+    letter-spacing: 0.1em;
+  }
+  .music-volume-slider {
+    width: 42px;
+  }
+  .stage {
+    padding: 64px 16px 24px;
+  }
+
+  /* Stage 1 Mobile */
+  .hero-card {
+    min-height: 410px;
+    padding: 32px 18px 28px;
+  }
+  .pull-switch-wrap {
+    right: 20px;
+  }
+  .hero-tree-wrap {
+    width: 175px;
+    height: 172px;
+  }
+  .hero-title {
+    font-size: clamp(19px, 5.2vw, 26px);
+    letter-spacing: 0.16em;
+  }
+  .card-sticker {
+    width: 44px;
+    height: 52px;
+  }
+
+  /* Stage 2 Mobile */
+  .ticket-instruction {
+    font-size: 18px;
+    margin-bottom: 14px;
+  }
   .ticket-wrapper {
     flex-direction: column;
+    min-height: auto;
   }
   .ticket-left {
     border-radius: 14px 14px 0 0;
-    padding: 22px 20px;
+    padding: 20px 18px;
+  }
+  .ticket-left::before {
+    inset: 8px 8px 4px 8px;
+    border-radius: 8px 8px 0 0;
+    border-right: 1px solid rgba(206, 178, 114, 0.48);
+    border-bottom: none;
   }
   .ticket-perforation {
     width: 100%;
     height: 18px;
+  }
+  .notch {
+    top: 50%;
+    transform: translateY(-50%);
+    width: 10px;
+    height: 18px;
+  }
+  .notch-top {
+    left: 0;
+    border-radius: 0 12px 12px 0;
+  }
+  .notch-bottom {
+    left: auto;
+    right: 0;
+    border-radius: 12px 0 0 12px;
   }
   .perf-line {
     width: calc(100% - 28px);
@@ -1789,10 +1865,85 @@ body {
     width: 100%;
     border-radius: 0 0 14px 14px;
   }
-  .letter-card {
-    padding: 36px 22px 28px;
+  .ticket-stub {
+    padding: 16px;
+    gap: 10px;
   }
-  .pull-switch-wrap {
-    right: 28px;
+  .ticket-stub::before {
+    inset: 4px 8px 8px 8px;
+    border-left: 1px solid rgba(206, 178, 114, 0.48);
+    border-top: none;
+    border-radius: 0 0 8px 8px;
+  }
+
+  /* Stage 3 Mobile */
+  .memories-counter-pill {
+    font-size: 9.5px;
+    padding: 6px 12px;
+    letter-spacing: 0.08em;
+  }
+  .polaroid-grid {
+    grid-template-columns: repeat(2, minmax(136px, 200px));
+    gap: 18px 14px;
+  }
+  .polaroid-caption {
+    font-size: 16px;
+  }
+
+  /* Stage 4 Mobile */
+  #stage-4 {
+    padding-top: 64px;
+    padding-bottom: 24px;
+  }
+  .letter-card {
+    min-height: auto;
+    padding: 34px 20px 26px;
+  }
+  .letter-card::before {
+    inset: 9px;
+  }
+  .letter-sticker {
+    width: 42px;
+    height: 48px;
+  }
+  .letter-heading {
+    font-size: clamp(24px, 6.4vw, 32px);
+  }
+  .letter-body {
+    font-size: 15px;
+    line-height: 1.62;
+  }
+  .letter-wishes-box {
+    padding: 14px 16px;
+    margin: 18px 0;
+  }
+  .letter-wishes-box li {
+    font-size: 12px;
+  }
+
+  /* Stage 5 & 6 Mobile */
+  .float-sticker {
+    width: 44px;
+    height: 50px;
+  }
+  .fs-1 { top: 14%; left: 4%; }
+  .fs-2 { top: 14%; right: 4%; }
+  .fs-3 { bottom: 10%; left: 4%; }
+  .fs-4 { bottom: 10%; right: 4%; }
+  .present-actions {
+    gap: 16px;
+  }
+  .final-title {
+    font-size: clamp(22px, 6vw, 30px);
+    letter-spacing: 0.08em;
+  }
+  .final-sub {
+    font-size: 12.5px;
+  }
+  .final-wish-pill {
+    font-size: 13.5px;
+    padding: 8px 16px;
+    max-width: 90vw;
+    text-align: center;
   }
 }
